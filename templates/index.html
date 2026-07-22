@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>English to French Translator</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+    <main class="page-container">
+        <section class="translator-card">
+
+            <h1>English to French Translator</h1>
+
+            <p class="subtitle">
+                Enter an English sentence and translate it into French.
+            </p>
+
+            <form method="POST">
+
+                <label for="english_text">
+                    English sentence
+                </label>
+
+                <textarea
+                    id="english_text"
+                    name="english_text"
+                    rows="5"
+                    placeholder="Example: how are you"
+                    required
+                >{{ english_text }}</textarea>
+
+                <button type="submit">
+                    Translate
+                </button>
+
+            </form>
+
+            {% if translation %}
+                <section class="result success">
+                    <h2>French translation</h2>
+                    <p>{{ translation }}</p>
+                </section>
+            {% endif %}
+
+            {% if error %}
+                <section class="result error">
+                    <h2>Error</h2>
+                    <p>{{ error }}</p>
+                </section>
+            {% endif %}
+
+        </section>
+    </main>
+</body>
+</html>

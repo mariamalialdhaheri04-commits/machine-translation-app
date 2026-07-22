@@ -1,0 +1,8 @@
+{
+    "max_english_len": 17,
+    "max_french_len": 22,
+    "latent_dim": 256,
+    "embedding_dim": 128,
+    "english_vocab_size": 219,
+    "french_vocab_size": 304
+}
